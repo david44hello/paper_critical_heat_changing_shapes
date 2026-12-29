@@ -1,0 +1,28 @@
+Fixed-Profile Soliton Resolution Fails for the 5D Energy-Critical Heat Equation
+Copyright (C) Dave Goel 2026--now.
+
+Portions of this work are adapted from Dave Goel's DynamicCatalysis library,
+revision eb1bc6d4b967d387638a846080bb514a2ed51434, distributed under
+the Apache License, Version 2.0. See third_party/Apache-2.0.txt.
+
+Original repository
+https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis
+
+The following modified files retain that license.
+
+lean/CriticalHeat/Brouwer.lean
+  Source lean/DynamicCatalysis/Proofs/Core/Brouwer.lean
+  The imports now select the local list of analysis modules.
+
+lean/CriticalHeat/Covering.lean
+  Source lean/DynamicCatalysis/Proofs/Core/Covering.lean
+  The imports now point to the local Brouwer and analysis modules.
+
+lean/CriticalHeat/External/TauCeti/
+  Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+  The files in this directory are distributed under the Apache License,
+  Version 2.0. See third_party/Apache-2.0.txt.
+  Source https://github.com/TauCetiProject/TauCeti
+  Revision 8da081f38942c3b2b4930ac863f772106d6ef9d8
+  The extracts follow the module names recorded in the source files.
+  They omit unused declarations and use local import paths.

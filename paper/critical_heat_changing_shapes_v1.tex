@@ -1,0 +1,723 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Fixed-Profile Soliton Resolution Fails for the 5D Energy-Critical Heat Equation: A Bounded Solution Changes Shape Forever},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hone}{\dot H^1}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dx}{\,dx}
+\newcommand{\dt}{\,dt}
+\newcommand{\ds}{\,ds}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathcal L}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\trans}{\mathsf T}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Fixed-profile soliton resolution fails for the 5D critical heat equation]{Fixed-Profile Soliton Resolution Fails for the 5D Energy-Critical Heat Equation: A Bounded Solution Changes Shape Forever}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35K58; Secondary 35B40, 35B33, 35K15}
+\keywords{energy-critical heat equation, soliton resolution, sign-changing stationary solutions, conformal orbit, omega limit set, modulation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25737133}{December 29, 2026, 03:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XVTTN.VMQVP}{mathpreprints.org/XVTTN.VMQVP}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We construct a solution of the five-dimensional focusing energy-critical heat equation that exists for all positive times, stays bounded, and never settles to one shape. Its trajectory is precompact in the homogeneous energy space, and its strong omega limit is an arc of sign-changing stationary states, no two of which agree up to translation, scaling, orthogonal transformation and sign. In particular, no finite list of fixed profiles with asymptotically separated parameters gives soliton resolution along the full time axis. All limiting states belong to a single conformal orbit. The initial data lie in the homogeneous energy space but not in $L^2$. The energy of their slowly decaying tail tends to zero under the free heat flow, and yet this tail drives a persistent motion along that orbit. We identify the vector field generating the motion by testing on growing balls and absorb the remaining error by a change of coordinates.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XVTTN.VMQVP}{mathpreprints.org/XVTTN.VMQVP} and \href{https://github.com/david44hello/paper_critical_heat_changing_shapes/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 03:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25737133}{doi:10.5281/zenodo.25737133} (latest \href{https://doi.org/10.5281/zenodo.25737132}{25737132}) \textperiodcentered{} \href{https://github.com/david44hello/paper_critical_heat_changing_shapes/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_critical_heat_changing_shapes/tree/main/lean}}
+\setcounter{footnote}{2}
+
+
+\section{Introduction}
+
+Must every bounded global solution of the energy-critical heat equation settle down to fixed shapes? For signed data in five space dimensions the answer is no. We construct a bounded global solution with a precompact trajectory whose shape never stops changing. Along suitable sequences of times it converges to each member of a continuum of stationary states, and no two of these states agree up to translation, scaling, orthogonal transformation and sign.
+
+Consider the real equation
+\begin{equation}\label{heat}
+ u_t=\Delta u+f(u),\qquad f(s)=|s|^{4/3}s,\qquad x\in\R^5 .
+\end{equation}
+Write $\Hone=\Hone(\R^5)=\{v\in L^{10/3}:\nabla v\in L^2\}$ with
+norm $\|\nabla v\|_2$. Let $\Sigma$ be the nonzero stationary solutions
+in $\Hone$. A similarity is one of the operators
+\[
+ S_{\lambda,y,O,\sigma}v(x)
+ =\sigma\lambda^{-3/2}v(O(x-y)/\lambda),\qquad
+ \lambda>0,\quad y\in\R^5,\quad O\in O(5),\quad \sigma=\pm1 .
+\]
+These operators act unitarily on $\Hone$ and map $\Sigma$ to itself. We call two functions
+similar if a similarity maps one to the other. The stationary equation has more symmetries than these.
+If $\psi$ is a conformal transformation of $\R^5\cup\{\infty\}$ and $v\in\Sigma$, then
+$|\det D\psi|^{3/10}\,v\circ\psi$ is again in $\Sigma$. These functions form the conformal
+orbit of $v$.
+
+\begin{theorem}\label{main}
+There is a classical solution $u$ of \eqref{heat} on $[0,\infty)$, uniformly bounded in space and time,
+with $u(0)\in\Hone\setminus L^2$ and the following properties.
+\begin{enumerate}
+\item The trajectory $\{u(t):t\ge0\}$ is precompact in $\Hone$, and
+$\int_0^\infty\|u_t\|_2^2\dt<\infty$.
+\item The set of strong subsequential limits of $u(t)$ in $\Hone$ as $t\to\infty$ is the
+image of a nondegenerate compact interval under a $C^1$ embedding into
+$\Sigma$. The states on this arc change sign, no two of them are
+similar, and all of them belong to one conformal orbit.
+\item There is no choice of a finite list $v_1,\ldots,v_K$ in $\Sigma$ (repetitions allowed), sets
+$A(t)\subseteq\{1,\ldots,K\}$ and parameters $\lambda_i(t),y_i(t),O_i(t),\sigma_i(t)$ such that,
+as $t\to\infty$ along the full time axis,
+\[
+ u(t)=\sum_{i\in A(t)}S_{\lambda_i(t),y_i(t),O_i(t),\sigma_i(t)}v_i+o_{\Hone}(1)
+\]
+and such that, for each pair $i\ne j$, along all times with $i,j\in A(t)$,
+\begin{equation}\label{sep}
+ \lambda_i/\lambda_j+\lambda_j/\lambda_i+
+ |y_i-y_j|/(\lambda_i\lambda_j)^{1/2}\longrightarrow\infty .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Part (3) says that soliton resolution with fixed profiles fails for this solution, even when
+the profiles in use may change with time within one finite list.
+
+Aryan \cite[Theorem 1.1(ii)]{Aryan} obtains bubbling
+along a subsequence of every sequence of times for forward-global
+solutions bounded in $\Hone$. For nonnegative data the profiles may
+be chosen independently of the sequence \cite[Remark 1.2 and Corollary 1.3]{Aryan}.
+Theorem~\ref{main} shows that this can fail for sign-changing data. Even when there is only one limiting
+bubble, its shape can depend on the time sequence.
+The construction is compatible with a formulation that allows the
+profile to vary in a fixed conformal orbit, as Chen, Holmer and Shen conjecture
+for the wave equation \cite[Conjecture 1.3]{CHS}, see also \cite{CHS4}. Our construction requires
+an initial tail outside $L^2$. For an $L^2$ tail, the free heat evolution at the origin is
+$O(t^{-5/4})$ as $t\to\infty$. Its time integral therefore converges at infinity,
+so it cannot produce the oscillating phase used here.
+
+For critical heat flows it was known that the scale can oscillate. Harada \cite[Theorem 3(i)]{Harada} constructed a radial global solution of the six-dimensional energy-critical heat equation with a single Aubin--Talenti core, whose scale has lower limit $0$ and upper limit $\infty$. Gustafson, Nakanishi and Tsai \cite[Theorem 1.2]{GNT} found oscillating scales for the equivariant harmonic map heat flow. In Theorem~\ref{main} the trajectory is precompact, and the shape itself changes.
+
+The motion comes from a slowly varying force, the spatial
+tail of the data. It acts through the derivative of the
+coefficient of $|x|^{-3}$ of a stationary state at infinity. The
+free tail tends to zero in $\Hone$, yet its value at the origin
+has an oscillating primitive whose limit set is a nontrivial closed
+interval. We construct a trajectory asymptotically following the flow of the
+corresponding vector field with this primitive as its time parameter.
+
+There are two projections in the proof. Compactly supported tests
+remove the stationary modes when solving a forced linear equation
+on the entire time axis. This allows us to choose the initial
+correction to the unstable components. Testing again, against the
+true kernel on expanding balls, identifies the slow motion up to an
+integrable error and the derivative of a vanishing vector. Our argument
+requires no absolute integrability estimate for this derivative.
+
+The precedent for this paper is the work of Chen, Holmer and Shen on the wave equation. In \cite[Theorem 1.1]{CHS} they disproved soliton resolution with fixed profiles for the five-dimensional energy-critical wave equation, by a solution whose core has a continuum of limiting shapes in one conformal orbit, and in \cite{CHS3,CHS3a} they treated three dimensions. These papers contain no result on the heat flow. We take from \cite{CHS} the stationary state and its kernel (Section 3.1 and Appendix C there). Our projection with compactly supported tests is the device of Section 4.1 there. The correction along a prescribed path and the fixed point argument for the path use techniques parallel to those of Sections 6 and 7 and Appendix B there, and the argument that excludes finite lists is close to Lemma 9.2 there. What is new is the parabolic part. In \cite{CHS} pairs of incoming radiation packets move the core by quadratic impulses. Here a diffusing tail of the initial data moves it, through a term that is linear in the tail. The inverse of the projected heat operator on the whole time line, the identification of the motion on growing balls, and the description of the limit set as an embedded $C^1$ arc are carried out in this paper.
+
+\section{The geometry of the equilibrium family}\label{geometry}
+
+We use the sign-changing single-node state $Q$ of Chen, Holmer and
+Shen \cite[Sec.~3.1, (3.1)--(3.2), Lemma 3.1 and Appendix C]{CHS}.
+The display after their equation (3.2) gives the normalization $\Delta Q+f(Q)=0$,
+and their Lemma 3.1 gives the full fifteen-dimensional kernel
+\begin{equation}\label{nondeg}
+ \{Z\in\Hone:(\Delta+f'(Q))Z=0\}
+ = T_Q\{\text{conformal images of } Q\}.
+\end{equation}
+This elliptic result is the only statement of \cite{CHS} that the proof uses.
+The action of a conformal change of variables $\psi$ is
+$Q\mapsto|\det D\psi|^{3/10} Q\circ\psi$.
+It preserves the Dirichlet integral and the $L^{10/3}$ integral,
+hence also the kernel statement by invariance of the second variation.
+
+In stereographic coordinates write
+\[
+ Q(x)=\left(\frac{2}{1+|x|^2}\right)^{3/2} U(\pi^{-1}x),
+\]
+where $\pi$ projects from a pole $N$ on $\sph^5$. The sphere function
+is in $H^1$ and solves $(-\Delta_{\sph^5}+15/4)U=f(U)$ weakly by the
+conformal change of variables. The equation extends across the pole
+by testing with cutoffs vanishing on a shrinking ball, since their
+gradient cost in $L^2$ tends to zero. We record the regularity needed
+below. In $-\Delta_{\sph^5}U=VU$ one has
+$V=|U|^{4/3}-15/4\in L^{5/2}$. For $m\ge1$ test with
+$U\min(|U|,L)^{2m-2}$. Putting $D=U\min(|U|,L)^{m-1}$, the chain
+rule and Sobolev give
+\[
+ \|D\|_{10/3}^2\le C_m\int_{\sph^5}(1+|V|)D^2 .
+\]
+The tail of $V$ can be absorbed by H\"older for each fixed $m$.
+Letting $L\to\infty$ improves $U\in L^{2m}$ to $U\in L^{10m/3}$.
+Iteration and elliptic estimates give boundedness and at least
+$C^{2,\alpha}$ regularity for some $\alpha>0$.
+
+Choose the pole to be a regular zero of $U$ by a sphere rotation.
+Such a zero exists by taking a ball in the positive set tangent to
+the zero set and applying the Hopf lemma there. The ball may be
+chosen small by starting near the boundary of the positive set.
+Denote the resulting solution by $Q_0$.
+Let $p\mapsto Q_p$ parametrize its conformal orbit near $0\in\R^m$,
+where now $m=15$ is the dimension of the kernel. Compose flows
+of $m$ generators independent at $Q_0$. They stay independent in a
+small ball and span the kernel by covariance. Local injectivity follows
+by applying $m$ independent test functionals and the inverse function
+theorem. Write
+\[
+ Z_p=(\partial_{p_1}Q_p,\ldots,\partial_{p_m}Q_p),\qquad
+ V_p=f'(Q_p),\qquad L_p=\Delta+V_p .
+\]
+Thus $Z_p$ is a row and $L_p Z_p=0$ componentwise. With
+$r=1+|x|$, uniformly on a small closed parameter ball,
+\begin{equation}\label{decay}
+\begin{aligned}
+ |Q_p|+|Z_p|+|\partial_p Z_p|&\le C r^{-3},
+ &|\nabla Q_p|+|\nabla Z_p|&\le C r^{-4},\\
+ |V_p|+|\partial_p V_p|&\le C r^{-4}.
+\end{aligned}
+\end{equation}
+These follow by differentiating the conformal action on the compact
+sphere and retaining the fixed stereographic factor. In particular
+$Q_p,Z_p\in L^2$ and the chart is $C^1$ in $\Hone$.
+
+All integrals without an indicated spatial domain are over $\R^5$.
+Define the positive definite matrix $M$, the scalar $A$, its gradient
+$J$ and the vector field $X$ by
+\begin{equation}\label{field}
+\begin{aligned}
+ M(p)&=\int Z_p^{\trans} Z_p\dx, &
+ A(p)&=\int f(Q_p)\dx,\\
+ J(p)&=\nabla_p A(p)=\int Z_p^{\trans}V_p\dx, &
+ X(p)&=M(p)^{-1}J(p).
+\end{aligned}
+\end{equation}
+These maps are $C^1$ by \eqref{decay}. By the divergence theorem
+$A(p)$ equals $3|\sph^4|$ times the coefficient of $|x|^{-3}$ at
+infinity. Indeed the stereographic formula has leading term
+$2^{3/2}U_p(N)|x|^{-3}$ and a remainder $O(|x|^{-4})$ with radial
+derivative $O(|x|^{-5})$, where $U_p$ represents $Q_p$ on the sphere.
+Hence $A(0)=0$ and $J(0)\ne0$, since some rotation moves the pole
+transversely to the nodal set. Put
+\[
+ I(p)=A(p)/\|Q_p\|_2^{3/2}.
+\]
+The numerator and denominator both scale by $\lambda^{3/2}$ under
+positive critical scaling. Thus $|I|$ is a similarity invariant,
+and $DI(0)X(0)>0$ by positive definiteness. Shrink the chart so
+$DI\,X>0$ throughout. In any smaller ball we may choose $p_*$
+with $I(p_*)>0$. On a neighborhood of that point, different times
+on a small arc of the flow $\Phi_s$ of $X$ give inequivalent shapes.
+
+\section{A linear inverse with compactly supported tests}
+
+Choose a column $\ell$ of $m$ smooth real compactly supported test
+functions acting by integration, so $C_p=\ell Z_p$ is invertible
+for small $p$. This is possible by linear independence at zero.
+Write
+\[
+ \Pi_p=\Id-Z_p C_p^{-1}\ell,\qquad
+ B_p=V_p-Z_p C_p^{-1}\ell(L_p+1).
+\]
+In $\ell\Delta$ move the Laplacian onto the tests. In particular
+\begin{equation}\label{project}
+ \ell(\Delta+B_p)=-\ell,\qquad \ell\Pi_p=0 .
+\end{equation}
+We use the Banach spaces $E_d=\{v:r^dv\in C_0(\R^5)\}$ with
+$\|v\|_{E_d}=\|r^d v\|_\infty$, where $C_0$ denotes continuous
+functions vanishing at infinity. Fix
+\[
+ a=\tfrac14,\qquad b=\tfrac{31}{12},\qquad W(t)=1+|t| .
+\]
+Write $\op(E,F)$ for the bounded linear operators from $E$ to $F$ and $\op(E)=\op(E,E)$.
+The subscript $0$ in $Z_0,V_0,L_0,B_0$ means $p=0$. The maps $p\mapsto B_p\in\op(E_a,E_b)$ and
+$p\mapsto\Pi_p\in\op(E_b,E_b)$ are Lipschitz by \eqref{decay}.
+For strongly measurable inputs on the time line set
+\[
+ (\T F)(t)=\int_0^\infty e^{\tau\Delta}F(t-\tau)\,d\tau,\qquad
+ \|F\|_{\mathcal Y}=\mathop{\rm ess\,sup}_{t\in\R}
+          W(t)\|F(t)\|_{E_b}.
+\]
+Use $\mathcal X$ for the Banach space of functions continuous in
+$E_a$ with finite norm
+\[
+ \|v\|_{\mathcal X}=\sup_{t\in\R}
+ \big(W(t)\|v(t)\|_{E_a}+\|v(t)\|_{E_2}\big).
+\]
+Here $E_2$ is a weighted uniform space. We use $\|\cdot\|_2$
+without a space symbol for the spatial $L^2$ norm.
+
+\begin{lemma}\label{inverse}
+For every $F\in\mathcal Y$ there is a unique $v\in\mathcal X$ satisfying
+\begin{equation}\label{mild}
+ v=\T(B_0 v+F).
+\end{equation}
+It satisfies
+\begin{equation}\label{estimate}
+ \|v\|_{\mathcal X}\le C\|F\|_{\mathcal Y},\qquad
+ |v(t,x)|\le C\|F\|_{\mathcal Y} r^{-b}\log(2+r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0<d<5$ the Gaussian kernel gives
+\begin{equation}\label{gauss}
+ e^{\tau\Delta}r^{-d}\le C_d(r+\sqrt\tau)^{-d}.
+\end{equation}
+For $\tau\ge1$ and $|x|\le2\sqrt\tau$, use scaling and integrability
+of $|y|^{-d}$ on bounded sets. For $|x|>2\sqrt\tau$ split the
+convolution at $|y|=|x|/2$, extracting a Gaussian tail on the inner
+ball. For $\tau\le1$ one can also use
+$r(x)/r(y)\le1+|x-y|$. In particular the operator kernel
+\[
+ K(\tau)=\mathbf 1_{\tau>0}e^{\tau\Delta}B_0
+ \quad\text{on }E_a
+\]
+has norm at most $C(1+\tau)^{-q}$ for $\tau>0$, where
+$q=(b-a)/2=7/6$. The same bound holds from $E_b$ to $E_a$
+for the heat kernel alone. For each positive $\tau$, convolution
+maps the unit ball of $E_b$ into a relatively compact subset of
+$E_a$ by smoothing on compact sets and the uniform tail in
+\eqref{gauss}. Norm continuity for positive $\tau$ follows by
+differentiating the Gaussian kernel. Thus $K$ is integrable in
+operator norm and its Fourier transform is compact at every frequency.
+
+\smallskip
+\noindent\textit{Injectivity at real frequencies.}
+Complexify the spaces. If $v=\widehat K(\omega)v$ for
+$\omega\in\R$, integration of the heat kernel in distributions
+gives $i\omega v=(\Delta+B_0)v$. By \eqref{project},
+$(1+i\omega)\ell v=0$. We retain the finite-rank term and write
+\[
+ (L_0-i\omega)v=Z_0 c,\qquad c=(\ell Z_0)^{-1}\ell(L_0+1)v .
+\]
+For $\omega\ne0$, put $u=v+Z_0 c/(i\omega)$. Then
+$(i\omega-\Delta)u=V_0u\in L^2$ by \eqref{decay}.
+Fourier transformation of tempered distributions gives $u\in H^2$.
+Since $L_0$ is self-adjoint, $u=0$. Applying $\ell$ yields $c=0$,
+hence $v=0$.
+
+For $\omega=0$, let $\chi$ be smooth, one on the unit ball and
+zero outside the ball of radius two, and put $\chi_R(x)=\chi(x/R)$.
+Pair $L_0v=Z_0 c$ with $\chi_R Z_0^{\trans}$. Local elliptic
+regularity permits integration by parts. As $L_0Z_0=0$, the only
+terms on the left are cutoff derivatives, with
+$|L_0(\chi_R Z_0)|\le C R^{-5}$ on the annulus $R\le|x|\le 2R$
+for $R\ge1$, and zero elsewhere. The left side is $O(R^{-a})$,
+whereas the right side tends to $M(0)c$. Thus $c=0$.
+Since $V_0v\in L^{10/7}$, the solution of $-\Delta u=V_0v$
+in $\Hone$ exists by Sobolev duality. The harmonic difference
+$v-u$ vanishes by taking averages on expanding balls, using decay
+of $v$ and $u\in L^{10/3}$. Now \eqref{nondeg} and $\ell v=0$
+give $v=0$. This proves invertibility of $\Id-\widehat K(\omega)$
+by the Fredholm alternative.
+
+\smallskip
+\noindent\textit{Inversion on the time line.}
+We include the operator-valued Wiener argument. In the convolution
+algebra of integrable $\op(E_a)$-valued kernels with constant
+operators adjoined as point masses at zero, construct a local
+inverse near $\omega_0$ by replacing the symbol by
+\[
+ \Id-\widehat K(\omega_0)-
+ \eta((\omega-\omega_0)/\delta)
+       \big(\widehat K(\omega)-\widehat K(\omega_0)\big),
+\]
+where $\eta\in C_c^\infty(\R)$ equals one near zero. The last term
+has inverse transform tending to zero in $L^1$ as $\delta\downarrow0$.
+Indeed its norm there is bounded by
+\[
+ \int_\R \|K(s)\|\,
+  \|\check\eta(\,\cdot-\delta s)-\check\eta\|_{L^1}\ds
+\]
+with the transform convention $\widehat K(\omega)=
+\int e^{-i\omega s}K(s)\ds$. Use translation continuity and dominated
+convergence. A Neumann series gives a two-sided inverse for the
+modified symbol. Near infinity use instead
+$\Id-(1-\eta(\omega/R))\widehat K(\omega)$, whose correction
+tends to zero in kernel $L^1$ by the approximate identity property.
+A finite smooth scalar partition of unity, with the piece at infinity
+one outside a compact interval, patches the local inverses on the
+frequency line. The partition functions are central in the algebra.
+Fourier injectivity yields a two-sided convolution inverse of the
+form $\Id+H$ with $H$ integrable. This inversion is two-sided in
+time. In particular \eqref{mild} has a
+unique bounded $E_a$ solution $(\Id+H)*\T F$, continuous in $E_a$
+by translation continuity of the integrable heat kernel as an
+operator from $E_b$ to $E_a$. Uniqueness preserves reality.
+
+\smallskip
+\noindent\textit{Time and space weights.}
+For $W_N=\min(W,N)$ and $\tau>0$,
+\[
+ \frac{|W_N(t)-W_N(t-\tau)|}{W_N(t-\tau)}
+       \le\frac{\tau}{W(t-\tau)} .
+\]
+This also holds when the denominator is truncated, since in that case
+the left side is at most $1-W(t)/W(t-\tau)$ if the numerator is
+nonzero. We use
+\begin{equation}\label{ratio}
+ \int_0^\infty \frac{\tau(1+\tau)^{-q}}{W(t-\tau)}\,d\tau
+ \le C W(t)^{1-q}\log(2+|t|).
+\end{equation}
+For $|t|\ge2$ split at $|t|/2$ and $2|t|$, using the logarithmic
+integral of $1/W$ on the middle interval. The bounded range is
+immediate. This also gives
+$\sup_t W(t)\|\T F(t)\|_{E_a}\le C\|F\|_{\mathcal Y}$.
+In the equation for $W_N v$, the commutator with $K*$ is bounded
+for large $|t|$ by an arbitrarily small multiple of
+$\|W_Nv\|_{L^\infty E_a}$, uniformly in $N$, by \eqref{ratio}.
+For the remaining bounded $t$ the same holds on the tail $\tau>L$
+for $L$ sufficiently large, whereas $\tau\le L$ costs at most
+$C_L\|v\|_{L^\infty E_a}$. Apply the unweighted inverse, absorb
+the two small terms, and let $N\to\infty$.
+
+Finally $g_1=B_0v+F$ satisfies
+$\|g_1\|_{\mathcal Y}\le C\|F\|_{\mathcal Y}$. By \eqref{gauss},
+\[
+ |\T g_1(t,x)|\le C\|g_1\|_{\mathcal Y}
+  \int_0^\infty\frac{(r+\sqrt\tau)^{-b}}{W(t-\tau)}\,d\tau
+ \le C\|g_1\|_{\mathcal Y}r^{-b}\log(2+r).
+\]
+For the last step split at $r^2$ and use successive dyadic intervals
+thereafter. The integral of $1/W$ on any interval of length $L$
+is at most $2\log(1+L)$. This proves \eqref{estimate}.
+\end{proof}
+
+\section{The initial tail and the projected equation}
+
+Choose a small $\eps>0$. For $t\ge0$ let
+\[
+ w(t)=\eps e^{t\Delta}\operatorname{Re}(1+|x|^2)^{-1+i},\qquad
+ g(t)=w(t,0),\qquad G(t)=\int_0^t g(s)\ds .
+\]
+By \eqref{gauss} and the gradient of the kernel, using the bounded
+initial gradient for small times,
+\begin{equation}\label{w}
+ |w(t,x)|\le C\eps/(W(t)+r^2),\qquad
+ |\nabla w(t,x)|\le C\eps W(t)^{-3/2}.
+\end{equation}
+At $t\ge1$, scaling $x=\sqrt t\,y$ in the integral at the origin gives
+\begin{equation}\label{phase}
+ g(t)=\eps\operatorname{Re}(c\,t^{-1+i})+O(\eps t^{-2}),\qquad
+ c=4^{-1+i}\frac{\Gamma(3/2+i)}{\Gamma(5/2)}\ne0 .
+\end{equation}
+Indeed replacing $(t^{-1}+|y|^2)^{-1+i}$ by $|y|^{-2+2i}$ costs
+at most $C t^{-1}|y|^{-4}$, integrable against the Gaussian.
+The coefficient follows by radial integration. Thus $G=O(\eps)$
+and its limit set at infinity is a closed interval of length
+$2\eps|c|$. Also $w(0)\in\Hone$ and $w(t)\to0$ in $\Hone$
+by the heat multiplier.
+
+For a prescribed continuous path $p$ on $[0,\infty)$ with values
+in a small ball about zero, set $p(t)=0$ at negative times. Write
+\[
+ N_p(h)=f(Q_p+h)-f(Q_p)-V_p h,\qquad
+ F_p(v)=
+ \begin{cases}
+ V_p w+N_p(w+v), & t\ge0,\\
+ 0,&t<0.
+ \end{cases}
+\]
+We seek $v$ on the entire time line solving
+\begin{equation}\label{forced}
+ v_t=(\Delta+B_p)v+\Pi_p F_p(v).
+\end{equation}
+Hereafter a parameter subscript at time $t$ means evaluation at
+$p(t)$ unless specified otherwise.
+
+\begin{lemma}\label{path}
+There is a constant $D$ such that, for all such paths in a sufficiently small fixed ball and all
+sufficiently small $\eps$, equation \eqref{forced} has a mild
+solution satisfying
+\begin{equation}\label{vbound}
+ \|v\|_{\mathcal X}\le D\eps,\qquad
+ |v(t,x)|\le C\eps r^{-b}\log(2+r).
+\end{equation}
+One has $\ell v=0$ and on $t>0$
+\begin{equation}\label{d}
+ \begin{aligned}
+ v_t &=L_p v+F_p(v)- Z_p d,\\
+ d&=C_p^{-1}\ell(L_p v+F_p(v)),\qquad |d|\le C\eps/W .
+ \end{aligned}
+\end{equation}
+The solution $v$ selected in the proof, in $E_a$, and $d$ in $\R^m$ depend continuously
+on $p$ for local uniform convergence on $[0,\infty)$, with
+$d(0)$ understood as the limit from the right.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{inverse} with input
+$(B_p-B_0)v+\Pi_p F_p(v)$ and use contraction on the closed
+$\mathcal X$ ball of radius $D\eps$. In this ball
+$h=w+v$ satisfies $|h|\le C_D\eps\min(W^{-1},r^{-2})$
+for $t\ge0$. Using $|f''(s)|\le C|s|^{1/3}$ gives
+\[
+ |N_p'(h)|\le C(r^{-1}|h|+|h|^{4/3})
+ \le C_D\eps r^{-8/3}.
+\]
+The nonlinear input is $O_D(\eps^2)$ in $\mathcal Y$ with Lipschitz
+constant $O_D(\eps)$, since $b<8/3$. The term $V_pw$ costs
+$O(\eps)$ by \eqref{w}. First shrink the parameter ball so the
+term $B_p-B_0$ contributes less than $1/4$ to the Lipschitz
+constant after inversion. Then choose $D$ large and $\eps$ small.
+This proves \eqref{vbound}. In distributions \eqref{project}
+gives $(\ell v)'=-\ell v$, so boundedness on the entire line
+gives $\ell v=0$. Substitution yields \eqref{d}.
+
+For the continuity assertion iterate from zero. Given local uniform
+convergence of paths and of an iterate in $E_a$, the inputs converge
+locally uniformly in $E_b$ on the positive half-line. For the
+nonlinear term first truncate in space using the uniform
+$r^{-8/3}$ estimate and $b<8/3$. At negative times the inputs
+to Lemma~\ref{inverse} are zero. The integrable kernels for $\T$
+and the inverse $\Id+H$ preserve local uniform convergence under
+uniform bounds by truncation in time. The uniform contraction allows
+passage to the limit in the iteration. Formula \eqref{d} then
+gives continuity for $d$, since $\ell L_p$ uses only compact tests.
+\end{proof}
+
+\section{Identification and realization of the motion}
+
+If we obtain $p'=d$, equation \eqref{d}, the stationary equation
+for $Q_p$ and $w_t=\Delta w$ give the
+required solution $u=Q_p+w+v$. The next estimate extracts the leading
+part of $d$ without differentiating the map from paths to solutions.
+Before the time translation in Section~\ref{proof}, $v(0)$ is the initial correction selected
+by the whole-line inverse to control the unstable components.
+
+\begin{lemma}\label{motion}
+Suppose the input path is locally Lipschitz with
+$|p'|\le D_1\eps/W$, where $D_1\eps\le1$.
+There are a locally Lipschitz vector $e$ and a measurable vector
+$\rho$ such that almost everywhere on $[0,\infty)$
+\begin{equation}\label{motion-eq}
+ d=gX(p)+e'+\rho,\qquad
+ |e|\le C\eps W^{-9/16},\quad |e'|\le C\eps W^{-1},\quad
+ |\rho|\le C\eps W^{-1-1/16}.
+\end{equation}
+The constants are independent of $D_1$ under the stated restriction.
+Under local uniform convergence of paths with this derivative bound,
+$e$ converges locally uniformly. The dependence of $\rho$ on the
+explicit derivative $p'$ is affine, with coefficients continuous for
+local uniform convergence of the paths.
+\end{lemma}
+
+\begin{proof}
+Use the cutoff from Lemma~\ref{inverse} and put
+\[
+ R=W^{1/4},\qquad
+ y=\int\chi_R Z_p^{\trans}v\dx,\quad e=-M(p)^{-1}y,\quad
+ M_R=\int\chi_R Z_p^{\trans}Z_p\dx .
+\]
+By \eqref{decay} and \eqref{vbound},
+$|y|\le C\eps W^{-1}R^{2-a}$. This gives the estimate for $e$.
+Pairing \eqref{d} with $\chi_R Z_p^{\trans}$ gives
+\begin{align}
+ y'&=g J(p)-M(p)d+E,\label{yeq}\\
+ E&=\int L_p(\chi_R Z_p^{\trans})v\dx
+     +\int\chi_R Z_p^{\trans}\big[V_p(w-g)+N_p(w+v)\big]\dx
+       \notag\\
+ &\quad -g\int(1-\chi_R)Z_p^{\trans}V_p\dx
+       +(M(p)-M_R)d+\int\partial_t(\chi_R Z_p^{\trans})v\dx .\notag
+\end{align}
+This follows in the weak formulation by approximation of the compact
+tests on any finite time interval. In the last term it is the input
+derivative $p'$ that differentiates $Z_p$.
+
+The first term costs $C\eps W^{-1}R^{-a}$ by the annular commutator
+bound of Lemma~\ref{inverse}. In the second term the difference
+$w-g$ costs $C\eps W^{-3/2}$ after integration since
+$\int |x||Z_p||V_p|\dx$ is bounded. The nonlinear part costs
+$C\eps^2 W^{-2}R^2$ by the uniform quadratic bound on $N_p$ and
+$\int_{|x|\le2R}|Z_p|\dx\le CR^2$. The tails of $J$ and $M$ cost,
+respectively, $C\eps W^{-1}R^{-2}$ and $C\eps W^{-1}R^{-1}$.
+Finally $|R'|/R\le C/W$, so the last integral costs
+$C\eps W^{-2}R^{2-a}(1+D_1\eps)$.
+Differentiate $e=-M^{-1}y$ in \eqref{yeq}. This gives
+\eqref{motion-eq} with
+\[
+ \rho=M^{-1}E+(M^{-1})'y.
+\]
+The term $(M^{-1})'y$ satisfies the last integral's bound.
+The estimate on $e'$ follows from \eqref{d} and \eqref{motion-eq}.
+The remaining assertions follow from the formulas and
+Lemma~\ref{path}.
+\end{proof}
+
+Choose $p_*$ as in Section~\ref{geometry} inside the smaller ball
+of Lemma~\ref{path}. Fix a closed ball about $p_*$ of positive
+radius inside that ball where $I>0$ and $DI\,X>0$, with a margin
+for both inequalities. Consider paths in this closed ball with the
+derivative bound of Lemma~\ref{motion}. For an input path set
+\begin{align*}
+ q &=p-e,\qquad h=\rho+g\big[X(p)-X(q)\big],\\
+ c_{\rm new}(t)&=p_*+\int_0^t D\Phi_{-G(s)}(q(s))\,h(s)\ds,\\
+ p_{\rm new}(t)&=\Phi_{G(t)}(c_{\rm new}(t))+e(t).
+\end{align*}
+Here $D\Phi$ is the spatial derivative of the finite-dimensional
+flow. By \eqref{motion-eq}, $|h|\le C\eps W^{-1-1/16}$.
+For small $\eps$ the flow and its derivatives are defined and bounded
+on a larger neighborhood for all phases under consideration, since
+$G=O(\eps)$. Thus $c_{\rm new}=p_*+O(\eps)$ and
+$p_{\rm new}=p_*+O(\eps)$ uniformly. Differentiating the last
+display gives $|p_{\rm new}'|\le C\eps/W$ independently of $D_1$
+as long as $D_1\eps\le1$. Choose $D_1$ above this constant and
+then decrease $\eps$. The map preserves the path set.
+
+This set is convex and compact in the topology of local uniform
+convergence by Arzel\`a--Ascoli and the integrated derivative bound.
+For a convergent sequence in it, path derivatives converge weak-star
+in $L^\infty$ on finite intervals by distributional convergence
+and the uniform bound. In the integral for $c_{\rm new}$, their
+coefficients converge locally uniformly by Lemma~\ref{motion}.
+The integrals therefore converge pointwise and locally uniformly
+by equicontinuity. The map is continuous. By Schauder--Tychonoff
+it has a fixed point. There $q=\Phi_G(c_{\rm new})$, so the
+derivatives of the two inverse flows cancel in the chain rule,
+giving $q'=gX(q)+h$. Thus $p'=d$ by \eqref{motion-eq}.
+In particular $p$ is $C^1$ by \eqref{d}. Absolute integrability of
+the integrand gives $c_{\rm new}(t)\to c_\infty$ for some
+$c_\infty$ in the chart. Hence
+\begin{equation}\label{orbit}
+ p(t)=\Phi_{G(t)}(c_\infty)+o(1).
+\end{equation}
+The entire limiting arc stays in the region where $I>0$ and
+$DI\,X>0$ by the choice of ball and the uniform smallness estimates.
+
+\section{Proof of Theorem~\ref{main}}\label{proof}
+
+With the fixed point just constructed, $u=Q_p+w+v$ is a bounded
+distributional solution of \eqref{heat} for $t>0$, hence classical
+by interior parabolic regularity. To include the initial time,
+restrict to $t\ge1$ and translate time. We verify the global norm
+claims before this translation.
+
+Write $v=\T g_1$ with $g_1=B_p v+\Pi_p F_p(v)$. Since $b>5/2$,
+$\|g_1(t)\|_2\le C\eps/W(t)$ on the whole line. For $t\ge0$
+the heat multiplier gives
+\[
+ \|\nabla v(t)\|_2
+ \le C\eps \int_{-\infty}^t \frac{(t-s)^{-1/2}}{W(s)}\ds
+ \le C\eps \frac{\log(2+t)}{\sqrt{1+t}}.
+\]
+For large $t$ split at $-t$ and $t/2$. The integral for the
+gradient also gives continuity in $L^2$, by cutting off the
+integrable tails and the singularity at $s=t$ and using operator
+norm continuity away from that singularity. By \eqref{vbound}
+$v(t)$ itself lies in $L^2$. Since $Q_{p(t)}\in L^2$ and
+$w(t)-w(0)\in L^2$ by
+$|1-e^{-t|\xi|^2}|\le \sqrt{t}|\xi|$, the original tail decides
+square integrability at every fixed time. In polar coordinates the
+squared $L^2$ integral of $w(0)$ at large radii dominates a positive
+multiple of
+$\int_1^\infty \cos^2(\log(1+s^2))\,ds$, which diverges by the
+change of variables $z=\log(1+s^2)$. This proves the asserted
+failure of $L^2$.
+
+We have proved $\|u(t)-Q_{p(t)}\|_{\Hone}\to0$. Continuity on
+compact time intervals and \eqref{orbit} give precompactness, with
+strong omega limit precisely
+\[
+ \big\{Q_{\Phi_s(c_\infty)}:s\in\operatorname{Lim}_{t\to\infty}G(t)\big\},
+\]
+where $\operatorname{Lim}$ denotes the set of subsequential limits.
+By \eqref{phase} this parameter interval has positive length.
+The similarity invariant is strictly increasing with positive
+derivative along the interval. This proves the embedding and the
+inequivalence assertion.
+
+The energy
+$\mathcal E(u)=\tfrac12\|\nabla u\|_2^2-\tfrac3{10}\int |u|^{10/3}\dx$
+is bounded below on the trajectory by Sobolev embedding. For completeness
+$f(u)$ is bounded in $L^2$ by the uniform $L^\infty$ and $L^{10/3}$
+bounds. On every compact positive time interval $\Delta u,u_t$ are
+in space-time $L^2$ by the heat equation with $L^2$ source and
+initial data in $\Hone$. This estimate follows by multiplying the
+spatial Fourier equation by $|\xi|^2\overline{\widehat u}$ on
+bounded frequency annuli and passing to the limit. The same
+truncation justifies differentiation of the Dirichlet integral.
+For the potential energy use the pointwise chain rule and
+$f(u)u_t\in L^1$. Integration yields
+\[
+ \mathcal E(u(t))+\int_s^t\|u_\tau\|_2^2\,d\tau=\mathcal E(u(s))
+ \qquad (1\le s\le t),
+\]
+so the total dissipation on the translated half-line is finite.
+
+Finally assume a decomposition as in part (3). We give the
+compactness argument explicitly (compare \cite[Lemma 9.2]{CHS}). Take any time
+sequence along which $u$ has a strong limit. Pass to a subsequence
+with one fixed set $A(t)$ and with each similarity, also called a frame, either converging
+in the group or escaping every compact set. An escaping frame
+applied to a fixed profile tends weakly to zero in $\Hone$.
+For smooth compactly supported test and profile functions the
+gradient pairing for scales tending to zero or infinity is
+$O(\min(\lambda,\lambda^{-1})^{5/2})$ by a change of variables.
+For scales in a compact subinterval of $(0,\infty)$ and centers
+going to infinity the supports separate. Density and unitarity
+give the result for general profiles. By applying it to relative
+frames, \eqref{sep} implies asymptotic gradient orthogonality.
+At most one frame can converge, and all escaping terms must be
+absent since their squared norms add in the limit while their sum
+converges strongly to zero. The limit is nonzero, so it is similar
+to one member of the list. A finite list cannot cover the arc
+just obtained. Adding a free heat evolution from data in $\Hone$
+does not affect the argument since it tends to zero in that norm.
+This completes the proof.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Aryan}
+S.~Aryan, \emph{Continuous-in-time bubbling for the energy-critical
+heat flow}, \href{https://arxiv.org/abs/2512.18840v3}{arXiv:2512.18840v3}
+(2026).
+\bibitem{CHS}
+X.~Chen, J.~Holmer and S.~Shen, \emph{Radiation and persistent shape
+dynamics for the five-dimensional energy-critical nonlinear wave
+equation}, \href{https://arxiv.org/abs/2611.17243v2}{arXiv:2611.17243v2}
+(2026).
+\bibitem{CHS3}
+X.~Chen, J.~Holmer and S.~Shen, \emph{Conformal oscillation, a global Kelvin tower, and concentric Type II blow-up for the three-dimensional quintic wave equation}, \href{https://arxiv.org/abs/2611.41699v1}{arXiv:2611.41699v1} (2026).
+\bibitem{CHS3a}
+X.~Chen, J.~Holmer and S.~Shen, \emph{A counterexample to fixed-profile soliton resolution for the three-dimensional quintic wave equation}, \href{https://arxiv.org/abs/2611.17291v2}{arXiv:2611.17291v2} (2026).
+\bibitem{CHS4}
+X.~Chen, J.~Holmer and S.~Shen, \emph{Conformal soliton resolution for the 3D energy-critical wave equation: elliptic and geometric equivalences}, \href{https://arxiv.org/abs/2612.11685v1}{arXiv:2612.11685v1} (2026).
+\bibitem{GNT}
+S.~Gustafson, K.~Nakanishi and T.-P.~Tsai, \emph{Asymptotic stability, concentration, and oscillation in harmonic map heat-flow, Landau--Lifshitz, and Schr\"odinger maps on $\R^2$}, Comm. Math. Phys. \textbf{300} (2010), no.~1, 205--242, \href{https://doi.org/10.1007/s00220-010-1116-6}{doi:10.1007/s00220-010-1116-6}.
+\bibitem{Harada}
+J.~Harada, \emph{Oscillatory behavior of solutions to the critical Fujita equation in 6D}, \href{https://arxiv.org/abs/2511.17891v1}{arXiv:2511.17891v1} (2025).
+\end{thebibliography}
+
+\end{document}
